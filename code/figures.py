@@ -1,5 +1,5 @@
 """Figures 1-8 of the paper. Reads ../results/, writes ../figures/FigN.eps, .tif and .png."""
-import json, os, sys
+import io, json, os, sys
 import numpy as np
 import matplotlib
 matplotlib.use('Agg')
@@ -7,6 +7,7 @@ import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap, to_rgb
 from matplotlib.lines import Line2D
 from matplotlib.patches import FancyArrowPatch, Rectangle
+from PIL import Image
 from model import audience_density, DEFAULT_MODES
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -53,7 +54,8 @@ def band(ax, x, m, h, c, **kw):
 def save(fig, n):
     os.makedirs(FIG, exist_ok=True)
     fig.savefig(f'{FIG}/Fig{n}.eps')
-    fig.savefig(f'{FIG}/Fig{n}.tif', dpi=600, pil_kwargs={'compression': 'tiff_lzw'})
+    buf = io.BytesIO(); fig.savefig(buf, dpi=600, format='png')
+    Image.open(buf).convert('RGB').save(f'{FIG}/Fig{n}.tif', compression='tiff_lzw', dpi=(600, 600))    # RGB, no transparency
     fig.savefig(f'{FIG}/Fig{n}.png', dpi=300)
     plt.close(fig)
     print('Fig', n)
@@ -69,8 +71,7 @@ def fig1():
     # creators
     pos = np.array([.09, .12, .15, .17, .21, .38, .42, .45, .47, .49, .505, .52, .54, .57, .6, .63, .81, .845, .875])
     ax.plot([24, 24], [lo, hi], color=MUTED, lw=.7)
-    ax.scatter(np.full(pos.size, 24), y(pos), s=20, marker='_', color=RED, zorder=3, lw=1.3)
-    ax.scatter(np.full(pos.size, 24), y(pos), s=9, marker='o', color=RED, zorder=4, lw=.5, ec='white')
+    ax.scatter(np.full(pos.size, 24), y(pos), s=14, marker='o', color=RED, zorder=4, lw=.5, ec='white')
     ax.text(24, 63.5, 'Creators', ha='center', fontsize=9, fontweight='bold')
     ax.text(24, 59, r'styles $x_i$', ha='center')
     # platform
