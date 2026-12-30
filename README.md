@@ -27,7 +27,7 @@ pip install -r requirements.txt
 cd code
 python experiments.py            # everything; or name single experiments, e.g. python experiments.py regimes policy
 python analytics.py              # needs results/threshold.json
-python figures.py                # or single figures, e.g. python figures.py 24
+python figures.py                # or single figures, e.g. python figures.py 2 4
 ```
 
 `python experiments.py --procs 8` sets the number of processes. The full suite needs about seven

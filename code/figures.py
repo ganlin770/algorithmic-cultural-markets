@@ -364,5 +364,5 @@ def fig8():
 
 
 if __name__ == '__main__':
-    for n in sys.argv[1:] or '12345678':
+    for n in ''.join(sys.argv[1:]) or '12345678':
         globals()['fig' + n]()
